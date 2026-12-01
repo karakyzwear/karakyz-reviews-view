@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARAKYZ Wear — Reviews</title>
+
+<style>
+:root {
+  --black: #111111;
+  --white: #ffffff;
+  --cream: #f7f5f1;
+  --gray: #777777;
+  --line: #e8e5e0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--black);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button { cursor: pointer; }
+
+.topbar {
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 5px;
+  font-weight: 500;
+}
+
+.logo-sub {
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-top: 5px;
+  color: #777;
+}
+
+.lang {
+  border: 1px solid #222;
+  background: transparent;
+  padding: 10px 16px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.hero {
+  padding: 80px 20px 55px;
+  text-align: center;
+}
+
+.eyebrow {
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: #777;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: clamp(38px, 6vw, 72px);
+  margin: 22px 0 15px;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  font-size: 13px;
+  color: #777;
+  line-height: 1.8;
+}
+
+.stats {
+  max-width: 900px;
+  margin: 0 auto 55px;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  padding: 30px 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stat { text-align: center; }
+
+.stat strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: normal;
+}
+
+.stat span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #777;
+  display: block;
+  margin-top: 9px;
+}
+
+.stars {
+  color: #b18a4b;
+  letter-spacing: 3px;
+}
+
+.section-title {
+  text-align: center;
+  margin: 20px 0 35px;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: normal;
+}
+
+.reviews {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding-bottom: 80px;
+}
+
+.card {
+  background: #fff;
+  padding: 28px;
+  border: 1px solid #eeeae5;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-stars {
+  color: #b18a4b;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.date {
+  font-size: 10px;
+  color: #999;
+}
+
+.review-text {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #444;
+  min-height: 80px;
+  white-space: pre-wrap;
+}
+
+.customer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.photos {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.photos img {
+  width: 100px;
+  height: 120px;
+  object-fit: cover;
+  cursor: pointer;
+  background: #f4f4f4;
+}
+
+.empty, .loading, .error {
+  text-align: center;
+  padding: 45px 20px;
+  color: #777;
+  grid-column: 1/-1;
+  font-size: 13px;
+}
+
+.footer {
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+.footer-brand {
+  font-family: Georgia, serif;
+  letter-spacing: 5px;
+  font-size: 20px;
+}
+
+.footer p {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #aaa;
+  margin-top: 18px;
+}
+
+@media (max-width: 850px) {
+  .reviews { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 580px) {
+  .topbar { padding: 18px 5%; }
+  .logo { font-size: 20px; letter-spacing: 3px; }
+  .hero { padding: 55px 15px 35px; }
+  .stats { gap: 22px; margin-bottom: 35px; }
+  .stat strong { font-size: 26px; }
+  .stat span { font-size: 9px; letter-spacing: 1px; }
+  .reviews { grid-template-columns: 1fr; width: 92%; gap: 15px; }
+  .card { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div>
+    <div class="logo">KARAKYZ</div>
+    <div class="logo-sub">WEAR</div>
+  </div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">ҚЫРГЫЗЧА</button>
+</header>
+
+<section class="hero">
+  <div class="eyebrow" id="eyebrow">CUSTOMER EXPERIENCE</div>
+  <h1 id="heading">Отзывы наших клиентов</h1>
+  <p id="intro">Ваше доверие — наша главная ценность.<br>
+  Спасибо, что выбираете KARAKYZ Wear.</p>
+</section>
+
+<section class="stats">
+  <div class="stat">
+    <strong class="stars">★★★★★</strong>
+    <span id="ratingLabel">ОТЗЫВЫ</span>
+  </div>
+  <div class="stat">
+    <strong id="total">—</strong>
+    <span id="totalLabel">КЛИЕНТСКИХ ОТЗЫВОВ</span>
+  </div>
+  <div class="stat">
+    <strong id="average">—</strong>
+    <span id="averageLabel">СРЕДНЯЯ ОЦЕНКА</span>
+  </div>
+</section>
+
+<h2 class="section-title" id="reviewsTitle">Мнения покупателей</h2>
+
+<section class="reviews" id="reviews">
+  <div class="loading">Загрузка отзывов…</div>
+</section>
+
+<footer class="footer">
+  <div class="footer-brand">KARAKYZ WEAR</div>
+  <p id="footerText">Көркөмдүк жөнөкөйлүктө</p>
+</footer>
+
+<script>
+/* ======================================
+   SUPABASE SETTINGS
+   ВСТАВЬ СЮДА ДАННЫЕ ПЕРВОГО САЙТА
+====================================== */
+
+const SUPABASE_URL = "ВСТАВЬТЕ_ВАШ_SUPABASE_URL";
+const SUPABASE_KEY = "ВСТАВЬТЕ_ВАШ_PUBLISHABLE_KEY";
+
+/* ====================================== */
+
+let lang = "ru";
+let allReviews = [];
+
+const translations = {
+  ru: {
+    button: "ҚЫРГЫЗЧА",
+    eyebrow: "CUSTOMER EXPERIENCE",
+    heading: "Отзывы наших клиентов",
+    intro: "Ваше доверие — наша главная ценность.<br>Спасибо, что выбираете KARAKYZ Wear.",
+    ratingLabel: "ОТЗЫВЫ",
+    totalLabel: "КЛИЕНТСКИХ ОТЗЫВОВ",
+    averageLabel: "СРЕДНЯЯ ОЦЕНКА",
+    title: "Мнения покупателей",
+    empty: "Пока отзывов нет. Скоро здесь появятся отзывы наших клиентов.",
+    footer: "Көркөмдүк жөнөкөйлүктө",
+    anonymous: "Покупатель",
+    error: "Не удалось загрузить отзывы. Проверьте настройки Supabase."
+  },
+  ky: {
+    button: "РУССКИЙ",
+    eyebrow: "КАРДАРЛАРДЫН ПИКИРИ",
+    heading: "Кардарларыбыздын пикирлери",
+    intro: "Сиздин ишенимиңиз — биздин эң чоң баалуулугубуз.<br>KARAKYZ Wear тандаганыңыз үчүн рахмат.",
+    ratingLabel: "ПИКИРЛЕР",
+    totalLabel: "КАРДАРЛАРДЫН ПИКИРЛЕРИ",
+    averageLabel: "ОРТОЧО БАА",
+    title: "Сатып алуучулардын ой-пикири",
+    empty: "Азырынча пикирлер жок. Жакында бул жерде кардарларыбыздын пикирлери пайда болот.",
+    footer: "Көркөмдүк жөнөкөйлүктө",
+    anonymous: "Кардар",
+    error: "Пикирлер жүктөлгөн жок. Supabase жөндөөлөрүн текшериңиз."
+  }
+};
+
+function toggleLang() {
+  lang = lang === "ru" ? "ky" : "ru";
+  const t = translations[lang];
+
+  document.getElementById("langBtn").textContent = t.button;
+  document.getElementById("eyebrow").textContent = t.eyebrow;
+  document.getElementById("heading").textContent = t.heading;
+  document.getElementById("intro").innerHTML = t.intro;
+  document.getElementById("ratingLabel").textContent = t.ratingLabel;
+  document.getElementById("totalLabel").textContent = t.totalLabel;
+  document.getElementById("averageLabel").textContent = t.averageLabel;
+  document.getElementById("reviewsTitle").textContent = t.title;
+  document.getElementById("footerText").textContent = t.footer;
+
+  renderReviews();
+}
+
+function safeText(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function getPhotos(value) {
+  if (!value) return [];
+  if (Array.isArray(value)) return value;
+  if (typeof value === "string") {
+    try {
+      const parsed = JSON.parse(value);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return value.startsWith("http") ? [value] : [];
+    }
+  }
+  return [];
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (isNaN(date)) return "";
+  return date.toLocaleDateString(lang === "ru" ? "ru-RU" : "ky-KG", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  });
+}
+
+function renderReviews() {
+  const container = document.getElementById("reviews");
+  const t = translations[lang];
+
+  if (!allReviews.length) {
+    container.innerHTML = `<div class="empty">${t.empty}</div>`;
+    return;
+  }
+
+  container.innerHTML = allReviews.map(item => {
+    const stars = Math.max(0, Math.min(5, Number(item.rating) || 5));
+    const photos = getPhotos(item.photos);
+    const photoHTML = photos.map(url => `
+      <img src="${safeText(url)}" alt="KARAKYZ Wear"
+      onclick="window.open(this.src,'_blank')" loading="lazy">
+    `).join("");
+
+    return `
+      <article class="card">
+        <div class="card-top">
+          <div class="card-stars">${"★".repeat(stars)}${"☆".repeat(5-stars)}</div>
+          <div class="date">${formatDate(item.created_at)}</div>
+        </div>
+        <div class="review-text">${safeText(item.review || "")}</div>
+        ${photoHTML ? `<div class="photos">${photoHTML}</div>` : ""}
+        <div class="customer">${safeText(item.name || t.anonymous)}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadReviews() {
+  const container = document.getElementById("reviews");
+
+  if (!SUPABASE_URL.startsWith("https://") ||
+      SUPABASE_KEY.startsWith("ВСТАВЬТЕ")) {
+    container.innerHTML = `
+      <div class="error">
+        Сначала необходимо подключить Supabase.
+      </div>`;
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/rest/v1/reviews?select=*&order=created_at.desc`,
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": `Bearer ${SUPABASE_KEY}`
+        }
+      }
+    );
+
+    if (!response.ok) throw new Error("Supabase error");
+
+    allReviews = await response.json();
+
+    const ratings = allReviews
+      .map(r => Number(r.rating))
+      .filter(n => n > 0 && n <= 5);
+
+    document.getElementById("total").textContent = allReviews.length;
+
+    document.getElementById("average").textContent = ratings.length
+      ? (ratings.reduce((a,b) => a+b, 0) / ratings.length).toFixed(1)
+      : "—";
+
+    renderReviews();
+
+  } catch (e) {
+    container.innerHTML = `
+      <div class="error">${translations[lang].error}</div>`;
+  }
+}
+
+loadReviews();
+</script>
+
+</body>
+</html>
